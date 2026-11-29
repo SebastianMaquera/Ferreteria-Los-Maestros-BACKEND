@@ -11,7 +11,6 @@ import cl.duoc.backendMaestro.usuarios.repository.RegionRepository;
 import cl.duoc.backendMaestro.usuarios.repository.RolRepository;
 import cl.duoc.backendMaestro.usuarios.repository.UsuarioRepository;
 import java.time.Instant;
-import java.time.temporal.ChronoUnit;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
@@ -40,6 +39,9 @@ public class AuthService {
 
     @Value("${app.jwt.audience}")
     private String audience;
+
+    @Value("${app.jwt.expiration-seconds}")
+    private long expiracionSegundos;
 
     public AuthService(
             UsuarioRepository usuarioRepository,
@@ -100,7 +102,7 @@ public class AuthService {
         }
 
         Instant ahora = Instant.now();
-        Instant expiracion = ahora.plus(1, ChronoUnit.HOURS);
+        Instant expiracion = ahora.plusSeconds(expiracionSegundos);
         String nombreRol = usuario.getRol();
 
         JwtClaimsSet claims = JwtClaimsSet.builder()
@@ -119,7 +121,7 @@ public class AuthService {
         return new AuthResponse(
                 token,
                 "Bearer",
-                3600,
+                expiracionSegundos,
                 convertirRespuesta(usuario));
     }
 

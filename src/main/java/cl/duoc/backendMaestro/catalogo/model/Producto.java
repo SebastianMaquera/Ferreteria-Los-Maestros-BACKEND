@@ -49,9 +49,10 @@ public class Producto {
     @JoinColumn(name = "subcategoria_id", nullable = false)
     private Subcategoria subcategoria;
 
-    protected Producto() {
-        // place holder (JPA)
+    public Producto(String codigo) {
+        this.codigo = codigo;
     }
+
 
     public String getCodigo() {
         return codigo;

@@ -65,6 +65,8 @@ printf '\n'
 export DB_PASSWORD
 export JWT_SECRET="$(openssl rand -hex 32)"
 ./mvnw spring-boot:run
+export ADMIN_CORREO='admin@duoc.cl' y read -rsp 'Clave admin: '
+ADMIN_PASSWORD; export ADMIN_PASSWORD 
 ```
 
 No subas contraseñas, secretos ni archivos `.env` al repositorio.

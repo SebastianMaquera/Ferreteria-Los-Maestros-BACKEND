@@ -139,4 +139,11 @@ public class Usuario {
         this.rol = rol;
         this.region = region;
     }
+
+    public void actualizarPerfil(String nombre, String apellido, String tipoCliente, Region region) {
+        this.nombre = nombre;
+        this.apellido = apellido;
+        this.tipoCliente = tipoCliente;
+        this.region = region;
+    }
 }

@@ -15,8 +15,8 @@ La aplicación se conecta a la base de datos `ferreteria` en Amazon RDS. Los usu
 
 ## Documentación de la API
 
-- Swagger UI: http://32.202.108.232:8080/swagger-ui/index.html
-- OpenAPI JSON: http://32.202.108.232:8080/v3/api-docs
+- Swagger UI: http://98.91.99.212:8080/swagger-ui/index.html
+- OpenAPI JSON: http://98.91.99.212:8080/v3/api-docs
 
 La IP pública corresponde a la instancia EC2 actual y puede cambiar.
 
@@ -58,7 +58,7 @@ Requisitos: Java 21 y acceso a la base de datos MySQL en RDS.
 Configura las variables en la terminal antes de iniciar la aplicación. Repite este paso en cada terminal nueva:
 
 ```bash
-export DB_URL='jdbc:mysql://ferreteria-mysql.codbl4fv0amk.us-east-1.rds.amazonaws.com:3306/ferreteria'
+export DB_URL='jdbc:mysql://ferreteria-mysql.ctrywgul46ak.us-east-1.rds.amazonaws.com:3306/ferreteria'
 export DB_USERNAME='admin'
 read -rsp 'Contraseña de RDS: ' DB_PASSWORD
 printf '\n'

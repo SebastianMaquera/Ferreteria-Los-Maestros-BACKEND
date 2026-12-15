@@ -49,6 +49,8 @@ public class Producto {
     @JoinColumn(name = "subcategoria_id", nullable = false)
     private Subcategoria subcategoria;
 
+    protected Producto() {}
+
     public Producto(String codigo) {
         this.codigo = codigo;
     }

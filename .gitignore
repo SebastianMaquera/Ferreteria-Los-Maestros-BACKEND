@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Secretos y logs locales
+.env
+.env.*
+*.log
+*.pem

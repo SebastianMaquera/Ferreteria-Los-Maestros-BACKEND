@@ -26,6 +26,21 @@ public class Pedido {
     @Column(nullable = false, length = 20)
     private EstadoPedido estado = EstadoPedido.CONFIRMADO;
 
+    @Column(name = "modalidad_entrega", length = 20)
+    private String modalidadEntrega = "RETIRO";
+
+    @Column(name = "direccion_entrega", length = 250)
+    private String direccionEntrega;
+
+    @Column(name = "comuna_entrega", length = 80)
+    private String comunaEntrega;
+
+    @Column(name = "metodo_pago", length = 30)
+    private String metodoPago = "CONTADO";
+
+    @Column(name = "pago_pendiente", nullable = false)
+    private boolean pagoPendiente = false;
+
     @Column(name = "fecha_creacion", nullable = false, updatable = false)
     private LocalDateTime fechaCreacion = LocalDateTime.now();
 
@@ -49,6 +64,17 @@ public class Pedido {
     public Usuario getUsuario() { return usuario; }
     public BigDecimal getTotal() { return total; }
     public EstadoPedido getEstado() { return estado; }
+    public void setEstado(EstadoPedido estado) { this.estado = estado; }
+    public String getModalidadEntrega() { return modalidadEntrega; }
+    public void setModalidadEntrega(String modalidadEntrega) { this.modalidadEntrega = modalidadEntrega; }
+    public String getDireccionEntrega() { return direccionEntrega; }
+    public void setDireccionEntrega(String direccionEntrega) { this.direccionEntrega = direccionEntrega; }
+    public String getComunaEntrega() { return comunaEntrega; }
+    public void setComunaEntrega(String comunaEntrega) { this.comunaEntrega = comunaEntrega; }
+    public String getMetodoPago() { return metodoPago; }
+    public void setMetodoPago(String metodoPago) { this.metodoPago = metodoPago; }
+    public boolean isPagoPendiente() { return pagoPendiente; }
+    public void setPagoPendiente(boolean pagoPendiente) { this.pagoPendiente = pagoPendiente; }
     public LocalDateTime getFechaCreacion() { return fechaCreacion; }
     public List<DetallePedido> getDetalles() { return detalles; }
 }

@@ -1,6 +1,6 @@
-# Ferretería Los Maestros — Backend
+# Ferretería Los Maestros — Backend (Forma E · EFT)
 
-API REST para el proyecto Ferretería Los Maestros.
+API REST para el proyecto **Ferretería Los Maestros**, desarrollada con Java 21, Spring Boot, Spring Security (JWT), JPA/Hibernate y MySQL en Amazon RDS.
 
 ## Tecnologías
 
@@ -11,65 +11,49 @@ API REST para el proyecto Ferretería Los Maestros.
 - Amazon EC2
 - Swagger / OpenAPI
 
-La aplicación se conecta a la base de datos `ferreteria` en Amazon RDS. Los usuarios y demás datos se guardan en MySQL.
+La aplicación se conecta a la base de datos `ferreteria` en Amazon RDS. Los usuarios, productos, pedidos y movimientos de cuenta corriente se persisten en MySQL.
 
 ## Documentación de la API
 
-- Swagger UI: http://98.91.99.212:8080/swagger-ui/index.html
-- OpenAPI JSON: http://98.91.99.212:8080/v3/api-docs
+- **Swagger UI:** http://98.91.99.212:8080/swagger-ui/index.html
+- **OpenAPI JSON:** http://98.91.99.212:8080/v3/api-docs
 
-La IP pública corresponde a la instancia EC2 actual y puede cambiar.
+La IP pública corresponde a la instancia EC2 actual.
 
 ## Endpoints disponibles
 
-| Método | Ruta | Acceso |
-|---|---|---|
-| POST | `/api/auth/register` | Público |
-| POST | `/api/auth/login` | Público |
-| GET | `/api/admin/usuarios` | ADMIN |
-| GET | `/api/admin/usuarios/{id}` | ADMIN |
-| PUT | `/api/admin/usuarios/{id}` | ADMIN |
-| DELETE | `/api/admin/usuarios/{id}` | ADMIN |
-| GET | `/api/productos` | Usuario autenticado |
-| GET | `/api/productos/{codigo}` | Usuario autenticado |
+| Método | Ruta | Acceso | Descripción |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/auth/register` | Público | Registro de usuario con rol `CLIENTE` y contraseña hasheada. |
+| `POST` | `/api/auth/login` | Público | Autenticación y emisión de token JWT Bearer. |
+| `GET` | `/api/productos` | Público / Auth | Listado del catálogo con stock, categoría y umbral mínimo. |
+| `GET` | `/api/productos/{codigo}` | Público / Auth | Consulta de detalle de un producto por código. |
+| `POST / PUT / DELETE` | `/api/productos/**` | `ADMIN` / `VENDEDOR` | Creación, actualización y eliminación de productos. |
+| `POST` | `/api/pedidos` | `CLIENTE` | Confirma pedido/cotización, valida stock (`409` si es insuficiente) y descuenta inventario. |
+| `GET` | `/api/pedidos/mios` | `CLIENTE` | Consulta historial de pedidos, estados, comprobantes y saldo pendiente del cliente autenticado. |
+| `GET` | `/api/admin/pedidos` | `ADMIN` / `VENDEDOR` | Listado completo de pedidos para gestión operativa y reportes. |
+| `PATCH` | `/api/admin/pedidos/{id}/estado` | `ADMIN` / `VENDEDOR` | Cambia estado (`PENDIENTE`, `EN_PREPARACION`, `EN_DESPACHO`, `ENTREGADO`, `ANULADO` con reposición de stock). |
+| `GET / PUT / DELETE` | `/api/admin/usuarios/**` | `ADMIN` | Administración de usuarios, roles y desactivación lógica (`403` para otros roles). |
 
-El registro asigna el rol `CLIENTE` desde el servidor. Las contraseñas se procesan con un codificador antes de guardarse. El endpoint DELETE desactiva al usuario; no elimina físicamente su registro.
-
-## Estado del avance de usuarios — Semana 15
-
-| Requisito | Diseñado | Implementado | Probado | Evidencia o pendiente |
-|---|---|---|---|---|
-| Tabla de usuarios y persistencia en MySQL RDS | Sí | Sí | Sí | Se consultaron usuarios guardados en RDS. |
-| Registrar usuario | Sí | Sí | Sí | Respondió HTTP 201 y el servidor asignó el rol `CLIENTE`. |
-| Iniciar sesión y emitir JWT | Sí | Sí | Sí | Respondió HTTP 200; el token Bearer tiene vigencia de 3600 segundos. |
-| Listar usuarios | Sí | Sí | Sí | `GET /api/admin/usuarios` respondió HTTP 200 con token ADMIN. |
-| Consultar usuario por ID | Sí | Sí | Sí | `GET /api/admin/usuarios/{id}` respondió HTTP 200 con token ADMIN. |
-| Modificar usuario | Sí | Sí | Sí | `PUT /api/admin/usuarios/{id}` respondió HTTP 200. |
-| Desactivar usuario | Sí | Sí | Sí | DELETE respondió HTTP 204 y el usuario quedó con `activo: false`. |
-| Protección por JWT y rol | Sí | Sí | Sí | Sin token se obtuvo HTTP 401; con rol insuficiente, HTTP 403. |
-| Validación de datos de entrada | Sí | Sí | Sí | Correo inválido en registro y actualización respondió HTTP 400. |
-| Acceso de cada usuario solo a sus propios datos | Sí | Pendiente de verificar | Pendiente | Falta registrar evidencia de esta prueba. |
-| Formularios de inicio de sesión y registro del frontend conectados a la API | Sí | Pendiente de verificar | Pendiente | Confirmar que muestran estados de carga, éxito y error. |
+El registro asigna el rol `CLIENTE` desde el servidor. Las contraseñas se procesan con un codificador antes de guardarse. El endpoint DELETE de usuarios desactiva la cuenta lógicamente sin eliminar su historial.
 
 ## Ejecución
 
 Requisitos: Java 21 y acceso a la base de datos MySQL en RDS.
 
-Configura las variables en la terminal antes de iniciar la aplicación. Repite este paso en cada terminal nueva:
+Configura las variables de entorno en la terminal antes de iniciar la aplicación (no subas contraseñas, secretos ni archivos `.env` al repositorio):
 
 ```bash
-export DB_URL='jdbc:mysql://ferreteria-mysql.ctrywgul46ak.us-east-1.rds.amazonaws.com:3306/ferreteria'
+export DB_URL='jdbc:mysql://[ferreteria-mysql.ctrywgul46ak.us-east-1.rds.amazonaws.com:3306/ferreteria](https://ferreteria-mysql.ctrywgul46ak.us-east-1.rds.amazonaws.com:3306/ferreteria)'
 export DB_USERNAME='admin'
-read -rsp 'Contraseña de RDS: ' DB_PASSWORD
-printf '\n'
-export DB_PASSWORD
+export DB_PASSWORD='<CONTRASEÑA_RDS>'
 export JWT_SECRET="$(openssl rand -hex 32)"
-./mvnw spring-boot:run
-export ADMIN_CORREO='admin@duoc.cl' y read -rsp 'Clave admin: '
-ADMIN_PASSWORD; export ADMIN_PASSWORD 
-```
+export CORS_ORIGINS='http://localhost:5173'
+export ADMIN_CORREO='admin@duoc.cl'
+export ADMIN_PASSWORD='<CLAVE_ADMIN>'
 
-No subas contraseñas, secretos ni archivos `.env` al repositorio.
+./mvnw spring-boot:run
+```
 
 ## Repositorios
 
@@ -79,5 +63,5 @@ No subas contraseñas, secretos ni archivos `.env` al repositorio.
 ## Equipo y responsabilidades
 
 - Sebastián Maquera: catálogo e inventario.
-- Camilo Alarcón: usuarios, roles y autenticación.
-- Jonathan Ulloa: Swagger y DTO de administración de usuarios.
+- Camilo Alarcón: usuarios, roles, pedidos y autenticación.
+- Jonathan Ulloa: Swagger, DTOs y vistas administrativas.

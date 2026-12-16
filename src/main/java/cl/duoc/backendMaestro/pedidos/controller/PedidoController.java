@@ -4,7 +4,9 @@ import cl.duoc.backendMaestro.pedidos.dto.PedidoDtos.CrearPedidoRequest;
 import cl.duoc.backendMaestro.pedidos.dto.PedidoDtos.PedidoResponse;
 import cl.duoc.backendMaestro.pedidos.service.PedidoService;
 import jakarta.validation.Valid;
+import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -31,5 +33,11 @@ public class PedidoController {
     @GetMapping("/mios")
     public List<PedidoResponse> misPedidos(@AuthenticationPrincipal Jwt jwt) {
         return pedidoService.misPedidos(jwt.getSubject());
+    }
+
+    @GetMapping("/cuenta-corriente")
+    public Map<String, Object> miCuentaCorriente(@AuthenticationPrincipal Jwt jwt) {
+        BigDecimal saldo = pedidoService.saldoCuentaCorriente(jwt.getSubject());
+        return Map.of("saldoPendiente", saldo, "condicion", "Pago pendiente a fin de mes");
     }
 }

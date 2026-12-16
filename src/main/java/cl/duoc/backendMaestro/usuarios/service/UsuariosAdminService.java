@@ -72,12 +72,18 @@ public class UsuariosAdminService {
 
         @Transactional
         public void desactivar(Long id) {
-                Usuario usuario = usuarioRepository.findById(id)
-                                .orElseThrow(() -> new ResponseStatusException(
-                                                HttpStatus.NOT_FOUND, "No se encontró el usuario."));
-
-                usuario.desactivar();
-                usuarioRepository.save(usuario);
+                if (!usuarioRepository.existsById(id)) {
+                        throw new ResponseStatusException(
+                                        HttpStatus.NOT_FOUND, "No se encontró el usuario.");
+                }
+                try {
+                        usuarioRepository.deleteById(id);
+                        usuarioRepository.flush();
+                } catch (org.springframework.dao.DataIntegrityViolationException e) {
+                        throw new ResponseStatusException(
+                                        HttpStatus.CONFLICT,
+                                        "No se puede eliminar: el usuario tiene pedidos asociados.");
+                }
         }
 
         private UsuarioResponse convertirRespuesta(Usuario usuario) {

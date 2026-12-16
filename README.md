@@ -65,3 +65,8 @@ export ADMIN_PASSWORD='<CLAVE_ADMIN>'
 - Sebastián Maquera: catálogo e inventario.
 - Camilo Alarcón: usuarios, roles, pedidos y autenticación.
 - Jonathan Ulloa: Swagger, DTOs y vistas administrativas.
+## Material complementario y entregables EFT
+- **Documentación del proyecto (Carpeta Google Drive):** https://drive.google.com/drive/folders/1XaGwKaUQraLO8E9ryJK_40Y7IYYEFXcd?usp=sharing
+- **Video de presentación EFT (Enlace directo MP4):** https://drive.google.com/drive/folders/141KmcfB0sJ3c7uvcmk8FVoUT-FUSpOcn?usp=sharing
+- **Documentos oficiales anteriores (ERS Anexo 4 y Planilla Anexo 2):** https://docs.google.com/document/d/1gn2ftEl9BwI0thx5feYQeSx5lzhmrtxi4Wu2zjdwkgE/edit?tab=t.0
+- **Documento oficial ERS V.5:** https://docs.google.com/document/d/1uGNs1J1Zlzm2nwWm3vUxz1UXhbaM9Dn6aHWHhMNf-84/edit?usp=sharing
